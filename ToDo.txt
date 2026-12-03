@@ -1,0 +1,10 @@
+List of things to add or change to the ConnectFour game.
+
+Add
+-Add multiplayer mode to PyGame version
+-Add 'hard' difficulty setting to Computer
+-Add scoreboard to keep track of previous wins
+
+Change
+-Change 'medium' difficulty to a different strategy
+-Move variables and functions of PyGame version to the ConnectFourPyGame class 

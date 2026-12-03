@@ -6,3 +6,11 @@ dependencies = [
     "numpy>=2.2.6",
     "pygame>=2.6.1",
 ]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["Classes"]
