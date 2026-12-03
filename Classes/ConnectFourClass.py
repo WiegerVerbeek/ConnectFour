@@ -6,8 +6,11 @@ class ConnectFour():
     def __init__(self):
         # Initialise empty gamegrid
         self.gamegrid = np.zeros((6,7), dtype=int)
+
         # Initialise number of moves made in the game
         self.num_moves = 0
+
+        # Define win states, and set initial win condtions to False
         self.win_states = ['horizontal', 'vertical', 'diagonal']
         self.win_conditions = [False, False, False]
 
@@ -36,7 +39,6 @@ class ConnectFour():
             # If no move made, return False
             return False
 
-        # Need to add condition that checks if gamegrid is full and returns a draw game
 
     # Reset game for replayability
     def resetGame(self):
@@ -81,6 +83,7 @@ class ConnectFour():
 
         else:
             return False, None
+
         
     # Function to make computer move based on difficulty setting
     def getComputerMove(self, difficulty = 'easy', currentPlayer = 2):
