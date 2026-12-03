@@ -14,7 +14,6 @@ or click **Code → Download ZIP** on GitHub, unzip it, and open a terminal in t
 ### 2a. Install with uv (recommended)
 ```bash
 uv sync
-uv run python main.py
 ```
 uv downloads the correct Python version, creates a virtual environment and installs the exact versions from `uv.lock`.
 
@@ -50,44 +49,59 @@ uv downloads the correct Python version, creates a virtual environment and insta
 
 
 ## How to launch the game
-There are two ways to launch the game. 
-The first is using the PyGame interface. 
-The second way is to play the game in the therminal.
 
-1. PyGame interface
-In the terminal, write
-'''bash
-python playConnectFour.py
-'''
+You can play Connect Four in two versions:
 
-2. In terminal
-In the terminal write
-'''bash
-python playConnectFour_terminal.py
-'''
+| Version | Description | Command |
+|---|---|---|
+| 🎮 **PyGame** | A graphical game window | `python playConnectFour.py` |
+| 💻 **Terminal** | A text version, played in your terminal | `python playConnectFour_terminal.py` |
+
+Run the command in your terminal from the project folder, with your virtual environment activated.
+Using uv? Put `uv run` in front of the command, for example:
+```bash
+uv run python playConnectFour.py
+```
 
 ## How to play the game
-Now that you have launched the game, it is time to play! 
-Depending on which version you have launched, there are two ways to play the game.
 
-1. PyGame interface
-You are Player 1 and control the red discs. 
-Move the disc to the desired column with the A and D keys or the left and right arrow keys on your keyboard.
-Decided your move? Press enter to drop your disc in the desired column.
-It is now the turn of the computer with the yellow discs. Wait for it to make its turn.
-Now you can play again! Good luck and see if you can beat the computer.
+In both versions, you are **Player 1** and make the first move. The computer is **Player 2**.
+Take turns dropping discs and try to get four in a row before the computer does!
 
-Finished a round? You can press enter to play a new round, or the escape key to quit the game.
-Made a mistake and want to restart the game during a round? Press r!
+### 🎮 PyGame version
 
-2. In terminal
-The game is printed as an array of zeros. 
-You are player 1 and make the first move. 
-Type in the number of the column you want to make your move in. The columns are numbered 1 through 7.
-Press enter when you have typed in the column number.
-The gameboard is reprinted. Where you have placed your move a 0 is replaced to a 1, at the lowest spot in the grid.
-The computer now makes its turn as player 2.
-The gameboard is reprinted again with a 0 replaced by a 2 where the computer has made its move.
+You play with the 🔴 **red** discs; the computer plays with the 🟡 **yellow** discs.
 
-Finsished a round? Type y and press enter to play a new round, type n or any other key and press enter to exit the game.
+**During a round**
+| Action | Key |
+|---|---|
+| Move your disc left | `A` or `←` |
+| Move your disc right | `D` or `→` |
+| Drop your disc | `Enter` |
+| Restart the round | `R` |
 
+After you drop your disc, wait for the computer to make its move. Then it's your turn again.
+
+**After a round**
+| Action | Key |
+|---|---|
+| Play a new round | `Enter` |
+| Quit the game | `Esc` |
+
+### 💻 Terminal version
+
+The board is printed as a grid of numbers:
+- `0` is an empty spot
+- `1` is your disc
+- `2` is the computer's disc
+
+**Your turn**
+1. Type the number of the column where you want to drop your disc (`1` to `7`).
+2. Press `Enter`.
+3. The board is printed again with your `1` in the lowest empty spot of that column.
+
+The computer then makes its move, and the board is printed again with its `2`.
+
+**After a round**
+- Type `y` and press `Enter` to play a new round.
+- Type `n` (or anything else) and press `Enter` to quit.
