@@ -14,9 +14,12 @@ class ConnectFour():
         self.win_states = ['horizontal', 'vertical', 'diagonal']
         self.win_conditions = [False, False, False]
 
+        # Set current player of the game
+        self.currentPlayer = 1
+
 
     # Function to add move to gamegrid. Move selects which column the move is made in
-    def updateGamegrid(self, move = int, currentPlayer = int):
+    def updateGamegrid(self, move = int):
 
         # Select column where move is made
         move_column = self.gamegrid[:, move]
@@ -26,8 +29,8 @@ class ConnectFour():
 
         # If there are available slots, place the move in the lowest one
         if len(available_slots[0]) != 0:
-            self.gamegrid[available_slots[0][-1], move] = currentPlayer
-            print(f'Move made by player {currentPlayer} in column {move + 1}')
+            self.gamegrid[available_slots[0][-1], move] = self.currentPlayer
+            print(f'Move made by player {self.currentPlayer} in column {move + 1}')
 
             # If succesful move made, return succes
             self.num_moves += 1
@@ -40,19 +43,20 @@ class ConnectFour():
             return False
 
 
-    # Reset game for replayability
+    # Reset game for replay
     def resetGame(self):
         self.gamegrid = np.zeros((6,7), dtype=int)
         self.num_moves = 0
         self.win_conditions = [False, False, False]
+        self.currentPlayer = 1
 
 
     # Function to get player move
-    def getPlayerMove(self, currentPlayer = 1):
+    def getPlayerMove(self):
         try:
             move = input('Select column to make move in: ') 
             if 1 <= int(move) <= 7:
-                        move_succes = self.updateGamegrid(int(move) -1, currentPlayer = currentPlayer)
+                        move_succes = self.updateGamegrid(int(move) -1)
             
             else: 
                 print('Please select an integer number between 1 and 7')
@@ -71,13 +75,13 @@ class ConnectFour():
         
 
     # Function to make a random move
-    def makeRandomMove(self, currentPlayer = int):
+    def makeRandomMove(self):
 
         # Select random column
         rand_column = np.random.randint(0, 7)
 
         # Make move in the selected column
-        move_succes = self.updateGamegrid(rand_column, currentPlayer)
+        move_succes = self.updateGamegrid(rand_column)
         if move_succes:
             return True, rand_column
 
@@ -86,11 +90,11 @@ class ConnectFour():
 
         
     # Function to make computer move based on difficulty setting
-    def getComputerMove(self, difficulty = 'easy', currentPlayer = 2):
+    def getComputerMove(self, difficulty = 'easy'):
 
         # Easy difficulty: computer makes random moves
         if difficulty == 'easy':
-            move_success, move = self.makeRandomMove(currentPlayer)
+            move_success, move = self.makeRandomMove()
             return move_success, move
 
         # Medium difficulty: computer picks column with most available slots, with small chance of making a random move
@@ -104,7 +108,7 @@ class ConnectFour():
 
             # Make random move 
             if rand_number < rand_move_chance:
-                move_success, move = self.makeRandomMove(currentPlayer)
+                move_success, move = self.makeRandomMove()
                 return move_success, move
 
             else:
@@ -118,12 +122,12 @@ class ConnectFour():
                         move_column = i
 
                 # Make move in column with most available slots        
-                self.updateGamegrid(move=move_column, currentPlayer=currentPlayer)
+                self.updateGamegrid(move=move_column)
                 return True, move_column
                 
 
 
-    def checkWinConditions(self, move = int, currentPlayer = int):
+    def checkWinConditions(self, move = int):
 
         # Get index of most recent move
         move_column = self.gamegrid[:, move]
@@ -134,7 +138,7 @@ class ConnectFour():
             move_row_idx = 0
 
         # Determine win state for current player
-        win_state = currentPlayer*np.ones(4, dtype=int)
+        win_state = self.currentPlayer*np.ones(4, dtype=int)
 
         ################### Horizontal ####################
         # Check if move made horizontal win in move row
@@ -188,12 +192,12 @@ class ConnectFour():
             # Player 1 move
             player_1_move_succes = False
             while not player_1_move_succes:
-                currentPlayer = 1
-                player_1_move_succes, player_1_move = self.getPlayerMove(currentPlayer)
+                self.currentPlayer = 1
+                player_1_move_succes, player_1_move = self.getPlayerMove()
 
             # Only start checking win conditions after 4 moves have been made by each player
             if self.num_moves >= 7:
-                self.checkWinConditions(move = player_1_move, currentPlayer = currentPlayer)
+                self.checkWinConditions(move = player_1_move)
             if np.any(self.win_conditions):
                 continue
 
@@ -201,10 +205,10 @@ class ConnectFour():
             if gameMode == 'Singleplayer':
                 computer_move_succes = False
                 while not computer_move_succes:   
-                    currentPlayer = 2
-                    computer_move_succes, computer_move = self.getComputerMove(difficulty, currentPlayer)
+                    self.currentPlayer = 2
+                    computer_move_succes, computer_move = self.getComputerMove(difficulty)
                 if self.num_moves >= 7:    
-                    self.checkWinConditions(move = computer_move, currentPlayer = currentPlayer)
+                    self.checkWinConditions(move = computer_move)
 
             # Multiplayer game: play against player 2
             elif gameMode == 'Multiplayer':
@@ -212,17 +216,17 @@ class ConnectFour():
                 player_2_move_succes = False
                 print(self.gamegrid)
                 while not player_2_move_succes:
-                    currentPlayer = 2
-                    player_2_move_succes, player_2_move = self.getPlayerMove(currentPlayer)
+                    self.currentPlayer = 2
+                    player_2_move_succes, player_2_move = self.getPlayerMove()
                 if self.num_moves >= 7:    
-                    self.checkWinConditions(move = player_2_move, currentPlayer = currentPlayer)
+                    self.checkWinConditions(move = player_2_move)
                 
 
             print(self.gamegrid)
 
         if np.any(self.win_conditions):
             win_idx = np.where(self.win_conditions)[0][0]
-            print(f'Game won by player {currentPlayer} with {self.win_states[win_idx]} win!')
+            print(f'Game won by player {self.currentPlayer} with {self.win_states[win_idx]} win!')
             print('Winning gamegrid:')
             print(self.gamegrid)
 
