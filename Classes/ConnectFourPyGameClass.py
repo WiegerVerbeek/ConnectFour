@@ -57,6 +57,7 @@ class ConnectFourPyGame():
         # Flag to load new disc
         self.new_disc = True
 
+
     # Function to load disc images to proper size, based on current player
     def load_disc(self, size = (80, 80)):
 
@@ -78,6 +79,7 @@ class ConnectFourPyGame():
         disc_pos = pygame.Vector2(self.screen.get_width() / 2, self.screen.get_height() / 3 - self.column_width)
 
         return disc_image, disc_pos
+
 
     # Function to display text to PyGame screen
     def display_text(self, text, x, y, title=False):

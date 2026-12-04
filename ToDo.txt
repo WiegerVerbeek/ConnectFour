@@ -9,5 +9,9 @@ Change
 -Change 'medium' difficulty to a different strategy
 -Remove parameters that are in both classes (currentPlayer, imports)
 
+Testing
+-Testing for diagonal wins does not allow all possible diagonal win states to be tested
+-No testing of ConnectFourPyGameClass functions yet
+
 Bugs
 -When it is the computers turn and the player mashed a bunch of keys, weird things happen. Need to add fix so this is not possible

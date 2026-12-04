@@ -21,25 +21,30 @@ class ConnectFour():
     # Function to add move to gamegrid. Move selects which column the move is made in
     def updateGamegrid(self, move = int):
 
-        # Select column where move is made
-        move_column = self.gamegrid[:, move]
+        if 0 <= move <= 6:
+            # Select column where move is made
+            move_column = self.gamegrid[:, move]
 
-        # Find the indeces of available slots in column (values of 0)
-        available_slots = np.where(move_column == 0)
+            # Find the indeces of available slots in column (values of 0)
+            available_slots = np.where(move_column == 0)
 
-        # If there are available slots, place the move in the lowest one
-        if len(available_slots[0]) != 0:
-            self.gamegrid[available_slots[0][-1], move] = self.currentPlayer
-            print(f'Move made by player {self.currentPlayer} in column {move + 1}')
+            # If there are available slots, place the move in the lowest one
+            if len(available_slots[0]) != 0:
+                self.gamegrid[available_slots[0][-1], move] = self.currentPlayer
+                print(f'Move made by player {self.currentPlayer} in column {move + 1}')
 
-            # If succesful move made, return succes
-            self.num_moves += 1
-            return True
+                # If succesful move made, return succes
+                self.num_moves += 1
+                return True
 
-        # If column is full no move is possible
+            # If column is full no move is possible
+            else:
+                print('Move not possible, select different column')
+                # If no move made, return False
+                return False
+
         else:
-            print('Move not possible, select different column')
-            # If no move made, return False
+            print('Please select an integer number between 1 and 7')
             return False
 
 
@@ -134,6 +139,8 @@ class ConnectFour():
         available_slots = np.where(move_column == 0)
         if len(available_slots[0]) != 0:
             move_row_idx = np.where(move_column == 0)[0][-1] + 1
+
+        # If no available slot, the move was made in the top row
         else:
             move_row_idx = 0
 
