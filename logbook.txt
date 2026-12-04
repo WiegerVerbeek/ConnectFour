@@ -1,0 +1,8 @@
+Logbook of hours spent on assignments
+
+Friday: 1 hour - Started making game, mostly playing around with ideas
+Monday: 2 hours - Made class for game, added horizontal and vertical win testing conditions. Game is playable against computer making random moves.
+Tuesday: 2.5 hours - Added diagonal win testing, and method to play the game including new rounds. Added 'medium' difficulty for computer. Also added possibility for multiplayer, 2 players playing against each other. Base game is now finished.
+Wednesday- 2 hours - Added PyGame interface. Need to merge game interface with game class to get proper working game.
+Thursday - 3 hours - Finsihed PyGame version. Pushed everything to GitHub, including .toml file for easier installation.
+Friday - 2 hours - Moved PyGame functions to seperate class. Added unittesting of ConnectFour class.
