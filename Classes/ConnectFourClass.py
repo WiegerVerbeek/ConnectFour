@@ -178,13 +178,12 @@ class ConnectFour():
     def playGame(self, gameMode = 'Singleplayer', difficulty = 'easy'):
 
         # In the beginning no winner yet, set win conditions to False
-        win_conditions = [False, False, False]
 
         # Print empty gamegrid
         print(self.gamegrid)
 
         # Set limit to game running
-        while self.num_moves < 42 and not np.any(win_conditions):
+        while self.num_moves < 42 and not np.any(self.win_conditions):
 
             # Player 1 move
             player_1_move_succes = False
@@ -195,7 +194,7 @@ class ConnectFour():
             # Only start checking win conditions after 4 moves have been made by each player
             if self.num_moves >= 7:
                 self.checkWinConditions(move = player_1_move, currentPlayer = currentPlayer)
-            if np.any(win_conditions):
+            if np.any(self.win_conditions):
                 continue
 
             # Singplayer game: play against computer
@@ -222,7 +221,7 @@ class ConnectFour():
             print(self.gamegrid)
 
         if np.any(self.win_conditions):
-            win_idx = np.where(win_conditions)[0][0]
+            win_idx = np.where(self.win_conditions)[0][0]
             print(f'Game won by player {currentPlayer} with {self.win_states[win_idx]} win!')
             print('Winning gamegrid:')
             print(self.gamegrid)

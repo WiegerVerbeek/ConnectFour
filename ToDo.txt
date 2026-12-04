@@ -8,3 +8,6 @@ Add
 Change
 -Change 'medium' difficulty to a different strategy
 -Move variables and functions of PyGame version to the ConnectFourPyGame class 
+
+Bugs
+-When it is the computers turn and the player mashed a bunch of keys, weird things happen. Need to add fix so this is not possible

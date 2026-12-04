@@ -219,15 +219,18 @@ while game_running:
         if 'image' in disc:
             screen.blit(disc['image'], disc['image'].get_rect(center=disc['pos']))
 
-    # Title, shown for the whole game
+    # Title at the top
     display_text('ConnectFour', width / 2, 80, font=title_font)
+
+    # Subtitle
+    display_text('By Wieger Verbeek for S[&]T', width / 2, 140)
 
     # Game over messages, or whose turn it is
     if game_over:
-        display_text(f'Game over! Player {currentPlayer} wins with {win_type} win!', width / 2, 170)
-        display_text('Press enter to start new game, press esc to quit game.', width / 2, 250)
+        display_text(f'Game over! Player {currentPlayer} wins with {win_type} win!', width / 2, 210)
+        display_text('Press enter to start new game, press esc to quit game.', width / 2, 270)
     else:
-        display_text(f"Player {currentPlayer}'s turn", width / 2, 170)
+        display_text(f"Player {currentPlayer}'s turn", width / 2, 210)
 
     # Displays the screen to user
     pygame.display.flip()
