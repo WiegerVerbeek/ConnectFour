@@ -135,6 +135,12 @@ while CFPG.game_running:
             print('Winning gamegrid:')
             print(game.gamegrid)
 
+        if game.num_moves == 42:
+            print('No more moves possible, game is a draw!')
+            print(game.gamegrid)
+            CFPG.draw = True
+            CFPG.game_over = True
+
 
     ###################### Load images on the screen #######################                
     CFPG.load_assets(game)

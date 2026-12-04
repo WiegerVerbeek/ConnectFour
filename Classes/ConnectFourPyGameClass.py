@@ -45,6 +45,9 @@ class ConnectFourPyGame():
         # Flag to determine if round is over
         self.game_over = False
 
+        # Flag to determine if game is a draw
+        self.draw = False
+
         # Dictionary to store loaded discs
         self.disc_dic = {}
 
@@ -92,6 +95,7 @@ class ConnectFourPyGame():
     
         # Parameters for game win
         self.game_over = False                           # Round has not finished
+        self.draw = False
 
 
     # Function to load images onto PyGame screen
@@ -115,10 +119,14 @@ class ConnectFourPyGame():
         self.display_text('By Wieger Verbeek for S[&]T', self.width / 2, 140)
     
         # Game over messages, or whose turn it is
-        if self.game_over:
+        if self.game_over and not self.draw:
             win_idx = np.where(game.win_conditions)[0][0]
             win_type = game.win_states[win_idx]
             self.display_text(f'Game over! Player {self.currentPlayer} wins with {win_type} win!', self.width / 2, 210)
+            self.display_text('Press enter to start new game, press esc to quit game.', self.width / 2, 270)
+
+        elif self.draw:
+            self.display_text('Game over! No more moves are possible so the game is a draw.', self.width / 2, 210)
             self.display_text('Press enter to start new game, press esc to quit game.', self.width / 2, 270)
         else:
             self.display_text(f"Player {self.currentPlayer}'s turn", self.width / 2, 210)

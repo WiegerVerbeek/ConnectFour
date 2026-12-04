@@ -7,7 +7,7 @@ Add
 
 Change
 -Change 'medium' difficulty to a different strategy
--Remove parameters that are in both classes (currentPlayer)
+-Remove parameters that are in both classes (currentPlayer, imports)
 
 Bugs
 -When it is the computers turn and the player mashed a bunch of keys, weird things happen. Need to add fix so this is not possible
